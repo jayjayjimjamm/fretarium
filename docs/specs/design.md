@@ -194,10 +194,12 @@ The static build performs:
    `/static`, `/_next`, `/icons`, or `/sw.js` references.
 6. Upload of the entire `out` directory.
 
-The PR CI workflow runs checkout, setup-node, dependency install, lint,
-type-check, unit test with coverage, static build, static artifact validation,
-dependency review, and Playwright. The `main` deploy workflow additionally uses
-`actions/configure-pages`, `actions/upload-pages-artifact`, and
+The manually dispatched PR quality workflow runs checkout, setup-node,
+dependency install, lint, type-check, unit test with coverage, static build,
+static artifact validation, dependency review, Playwright, and Lighthouse. Its
+base branch input scopes dependency review while the selected dispatch branch
+supplies the current pull-request head. The `main` deploy workflow additionally
+uses `actions/configure-pages`, `actions/upload-pages-artifact`, and
 `actions/deploy-pages` with least-privilege permissions. A separate
 dependency-free hygiene workflow runs on pull requests, pushes to `main`, and
 manual dispatch. It audits Git index paths and modes, indexed text blobs, and
@@ -212,9 +214,11 @@ resolved review conversations, a branch current with the base, and the
 dismisses the approval, and force pushes and branch deletion are blocked.
 
 The required `Code quality / quality` workflow job remains atomic for every
-existing format, lint, type, test, export, and browser step. Dependency review
-runs only for pull-request events inside that same job and rejects newly
-introduced high-severity vulnerabilities and GPL/AGPL licenses.
+existing format, lint, type, test, export, and browser step. It runs only from
+manual dispatch, so maintainers choose when to spend the full Actions budget
+and must rerun it after the pull-request head changes. Dependency review uses
+the configured base branch and the selected head inside that same job and
+rejects newly introduced high-severity vulnerabilities and GPL/AGPL licenses.
 
 The separate `No Merge / no-merge` workflow reads labels from
 `pull_request` event data and performs no checkout or API request. It runs for
@@ -1398,6 +1402,31 @@ binary format; SVG and source/configuration/documentation formats remain text.
 **Review.** Reassess if the repository gains a second binary class, a reusable
 workflow policy, or enough tracked content that one-pass Git blob retrieval
 needs a streaming implementation.
+
+### Decision 11 - Manual pull-request quality dispatch - 2026-12-28
+
+**Decision.** Keep `quality` required for merge, but run the atomic quality
+workflow only through manual dispatch on the current pull-request branch.
+
+**Context.** A full formatting, type, unit, build, multi-browser, offline, and
+Lighthouse run is expensive and may be repeated for every ordinary pull-request
+commit or update before the change is ready to merge.
+
+**Options.** Continue automatic pull-request runs for immediate but repeated
+feedback, split the matrix into cheaper automatic checks, or retain one atomic
+required check and dispatch it only when the pull-request head is final.
+
+**Rationale.** Manual dispatch preserves the complete required quality
+evidence while avoiding predictable reruns during iteration. The lightweight
+automatic hygiene and merge-block checks continue to provide fast policy
+feedback.
+
+**Impact.** A maintainer must dispatch the workflow after the final commit and
+rerun it after any later head change. Branch protection continues to block a
+pull request without a successful current `quality` check.
+
+**Review.** Reassess if manual runs are frequently forgotten, the required check
+is stale at review time, or Actions pricing and run duration materially change.
 
 ## Requirement coverage
 

@@ -17,6 +17,7 @@
 - [ ] `npm run build:pages`
 - [ ] `NEXT_PUBLIC_BASE_PATH=/fretarium npm run validate:static`
 - [ ] `NEXT_PUBLIC_BASE_PATH=/fretarium npm run e2e`
+- [ ] The **Code quality** workflow passed manually for the current head
 - [ ] Relevant mobile, dark/light, keyboard, and offline states were checked
 
 ## Privacy and accessibility
