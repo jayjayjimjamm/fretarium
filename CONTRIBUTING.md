@@ -108,12 +108,12 @@ The importable `.github/rulesets/main-protection.json` requires `quality`,
 a repository administrator must apply the ruleset for branch enforcement to
 take effect.
 
-The `quality` workflow is intentionally manual so routine pull-request updates
-do not consume the full multi-browser quality budget. After the final head
-change, run the **Code quality** workflow from the pull request's source branch
-and keep the base branch at `production` unless the pull request targets a
-different base. Rerun it after any later commit because `quality` remains a
-required merge check.
+The `quality` workflow queues on every pull-request update but waits for approval
+from the protected `quality` environment before using a runner. After the final
+head change, open the pull request's **Checks** or **Conversation** view and
+select **Review deployments**. Approve the `quality` environment to start the
+full matrix. Rerun the approval after any later commit because `quality` remains
+a required merge check.
 
 For focused INP benchmark validation, run `npm run e2e:performance`. It skips
 the functional project dependencies and uses one worker. The normal
@@ -141,9 +141,9 @@ changing that file alone does not update GitHub's active ruleset. Repository
 admins must apply required-check changes to the active `Protect main` ruleset
 and preserve unrelated active policy and bypass settings.
 
-The `quality` required check is satisfied by the final manual **Code quality**
-run for the current pull-request head; the lightweight `no-merge` and `hygiene`
-checks continue to run automatically.
+The `quality` required check is satisfied by the final protected-environment
+approval and successful **Code quality** run for the current pull-request head;
+the lightweight `no-merge` and `hygiene` checks continue to run automatically.
 
 To verify the merge block on a pull request, confirm that adding `No Merge`
 creates a failed `no-merge` check with the label-removal message. Remove the
