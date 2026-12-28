@@ -107,15 +107,14 @@ for (const theme of ["light", "dark"] as const) {
       const circle = note.locator("circle:not(.fretboard-hit-target)");
       await expect(note).toBeFocused();
       await expect(note).toHaveAttribute("data-focused", "true");
+      await expect(circle).toHaveCSS("stroke-width", "5px");
       const focus = await circle.evaluate((element) => {
         const style = getComputedStyle(element);
         return {
           fill: style.fill,
           stroke: style.stroke,
-          strokeWidth: Number.parseFloat(style.strokeWidth),
         };
       });
-      expect(focus.strokeWidth).toBeGreaterThanOrEqual(5);
       expect(focus.stroke).not.toBe(focus.fill);
 
       await page.keyboard.press("Enter");
