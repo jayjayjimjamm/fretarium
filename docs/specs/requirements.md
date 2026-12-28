@@ -99,9 +99,11 @@ make otherwise unbounded requests testable.
 | ARC-008 | THE SYSTEM SHALL include a `.nojekyll` marker in the exported Pages artifact. | US-008 | Artifact inspection |
 | ARC-009 | THE SYSTEM SHALL use Vitest and Testing Library for unit/component tests and Playwright for end-to-end tests. | US-008 | Test runs |
 | ARC-010 | WHEN a pull request is opened or updated, THE SYSTEM SHALL run lint, strict type checking, unit tests, static export, and Playwright checks. | US-008 | CI workflow test |
-| ARC-011 | WHEN `main` is updated, THE SYSTEM SHALL deploy the static export to GitHub Pages with official Pages actions. | US-006, US-008 | Deploy workflow and smoke test |
+| ARC-011 | WHEN a GitHub release is published, THE SYSTEM SHALL check out its release tag, build and validate the production-root static export, upload the artifact, and deploy it to GitHub Pages with official Pages actions. | US-006, US-008 | Release workflow and deployed-tag smoke test |
 | ARC-012 | BEFORE feature work depends on Pages routing, THE SYSTEM SHALL deploy a static hello-world page at the custom-domain root and prove route and asset loading; explicit sub-path builds SHALL also be validated. | US-006, US-008 | First-deploy acceptance test |
 | ARC-013 | WHEN a pull request changes dependencies, THE SYSTEM SHALL reject newly introduced high-severity vulnerabilities and GPL/AGPL licenses. | US-008 | Dependency-review action and fixture test |
+| ARC-014 | WHEN an authorized maintainer manually dispatches the Pages workflow with a selected branch or tag, THE SYSTEM SHALL use the selected revision and the same production-root build, validation, upload, and deployment path as a published release. | US-006, US-008 | Manual workflow run and revision check |
+| ARC-015 | WHEN a branch receives a push, THE SYSTEM SHALL NOT start the Pages deployment workflow. | US-006, US-008 | Workflow trigger inspection |
 
 ### Search discoverability
 

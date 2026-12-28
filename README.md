@@ -2,8 +2,8 @@
 
 ![Fretarium banner showing a stylized six-string fretboard](docs/assets/fretarium-banner.svg)
 
-[![Code quality](https://github.com/Snuggless/fretarium/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Snuggless/fretarium/actions/workflows/ci.yml)
-[![Deploy Pages](https://github.com/Snuggless/fretarium/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/Snuggless/fretarium/actions/workflows/pages.yml)
+[![Code quality](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml/badge.svg)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml/badge.svg)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml)
 [![Live site](https://img.shields.io/badge/live_site-open-1f6feb)](https://fretarium.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)
 
@@ -90,7 +90,8 @@ npm run preview
 Next.js 16.5.1 App Router, React 19.3.1, strict TypeScript 7.0.2, Tailwind CSS
 4.3.5, Vitest 5.1.2, Testing Library 16.3.3, Playwright 1.65.2, Axe Playwright
 4.14.1, and Workbox 7.4.1. GitHub Actions builds the fully static `out`
-directory and deploys it with official Pages actions.
+directory and deploys it with official Pages actions after a release is
+published or a maintainer explicitly dispatches the deployment workflow.
 
 TypeScript 7 currently has no programmatic API. The
 `@typescript/typescript6` alias is used only by typescript-eslint, while
