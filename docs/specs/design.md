@@ -196,12 +196,21 @@ The static build performs:
 
 The PR CI workflow runs checkout, setup-node, dependency install, lint,
 type-check, unit test with coverage, static build, static artifact validation,
-dependency review, and Playwright. The `main` deploy workflow additionally uses
-`actions/configure-pages`, `actions/upload-pages-artifact`, and
-`actions/deploy-pages` with least-privilege permissions. A separate
-dependency-free hygiene workflow runs on pull requests, pushes to `main`, and
-manual dispatch. It audits Git index paths and modes, indexed text blobs, and
-workflow action refs from one repository-owned Node script.
+dependency review, and Playwright. The Pages deployment workflow starts only
+when a release is published or a maintainer explicitly uses
+`workflow_dispatch`; routine branch pushes do not start it. Release runs check
+out the published release tag, while manual runs use the branch or tag selected
+in the Actions UI. Both paths use `actions/configure-pages`,
+`actions/upload-pages-artifact`, and `actions/deploy-pages` with
+least-privilege permissions.
+
+Both deployment events use the same production-root build and
+`npm run validate:static` step. Artifact upload follows successful validation,
+and the deploy job requires the complete build job so it cannot run from an
+unvalidated export. A separate dependency-free hygiene workflow runs on pull
+requests, pushes to `production`, and manual dispatch. It audits Git index paths and
+modes, indexed text blobs, and workflow action refs from one repository-owned
+Node script.
 
 ### Default-branch governance
 
@@ -1399,6 +1408,34 @@ binary format; SVG and source/configuration/documentation formats remain text.
 workflow policy, or enough tracked content that one-pass Git blob retrieval
 needs a streaming implementation.
 
+### Decision 11 - Release-gated Pages deployment - 2026-12-28
+
+**Decision.** Deploy production Pages only after a GitHub release is published,
+with `workflow_dispatch` retained as the explicit maintainer recovery and
+release-candidate path.
+
+**Context.** Automatic deployment on routine default-branch pushes lets
+production change before a release is intentionally published and repeats the
+stale `main` terminology after the default branch moved to `production`.
+
+**Options.** Continue deploying on pushes gives the fastest feedback but lacks
+an intentional release boundary. Remove manual dispatch reduces recovery
+options and makes emergency redeployment depend on a new release. Release plus
+manual triggers provide both an immutable normal path and an authorized escape
+hatch.
+
+**Rationale.** A release event identifies the exact published tag, while
+manual dispatch lets a maintainer select an appropriate revision without
+creating a new release. Both feed the existing root build, validation, upload,
+and deploy chain, so neither bypasses static-export checks.
+
+**Impact.** Production no longer follows branch pushes. Release publication is
+the normal deployment action, and maintainers must select the intended branch
+or tag when running the workflow manually.
+
+**Review.** Reassess if releases are replaced as the project version boundary
+or GitHub changes event/ref semantics for published releases and manual runs.
+
 ## Requirement coverage
 
 The implementation task plan explicitly maps every requirement in
@@ -1415,6 +1452,8 @@ Approval of this design accepts:
 - Explicit five-box, CAGED, 3NPS, and six-note degree-position rules.
 - `docs/specs/` as the future repository location.
 - Lighthouse category score 90 and the stated Core Web Vitals limits.
+- Release publication or explicit manual dispatch as the only Pages
+  deployment triggers.
 - GitHub Pages at `https://fretarium.com/`, with `/fretarium` compatibility
   builds.
 

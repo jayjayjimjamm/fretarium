@@ -519,8 +519,9 @@ is clean, every v1 gate passes, and a tagged v1.0.0 is live.
 ### T-030 - Releasing v1.0.0
 
 - **Description:** Run the complete acceptance matrix, update CHANGELOG and
-  version, tag the exact build, deploy Pages from `main`, and publish release
-  notes with the verified demo URL and spec links.
+  version, fast-forward `production`, tag the exact build, publish the release
+  to trigger Pages deployment from that tag, and include the verified demo URL
+  and spec links in the release notes.
 - **Expected outcome:** A reproducible tagged `v1.0.0` is live with no unresolved
   release-gate failure and the project roadmap identifies Later work only.
 - **Dependencies:** T-001 through T-029.
@@ -654,6 +655,27 @@ without changing the working builder or the stored progression.
 - **Verification:** Component and Playwright coverage for state preservation,
   context mismatches, responsive layout, keyboard access, Axe, and offline use.
 
+## Phase 19 - Release-gated Pages deployment
+
+**Phase acceptance.** Production Pages deployment runs only for a published
+release or an explicit maintainer dispatch, always from the selected revision
+and only after static validation succeeds.
+
+### T-037 - Restricting production Pages deployment to releases
+
+- **Description:** Replace the push-driven Pages trigger with a published
+  release trigger, retain `workflow_dispatch`, select the release tag or manual
+  revision, and align release procedures, status references, and specifications
+  with the current `production` default branch.
+- **Expected outcome:** Routine branch pushes do not change production; release
+  and manual runs use the same validated custom-domain root export and cannot
+  deploy an invalid artifact.
+- **Dependencies:** T-004, T-030, T-035.
+- **Requirement IDs:** ARC-011, ARC-014, ARC-015.
+- **Verification:** Workflow trigger/ref and job-dependency inspection,
+  formatting and repository hygiene checks, production-root build and static
+  validation, and release/manual procedure review.
+
 ## Cross-phase risk gates
 
 | Gate | Owner evidence | Blocks |
@@ -673,8 +695,9 @@ without changing the working builder or the stored progression.
 | BRD-001, OSS-001 through OSS-017 | T-000, T-001, T-002, T-005, T-028, T-029, T-034 |
 | OSS-018 through OSS-021 | T-035 |
 | ARC-001 through ARC-003, ARC-006, I18N-001 | T-003 |
-| ARC-004 through ARC-008, ARC-011 through ARC-012 | T-004 |
+| ARC-004 through ARC-008, ARC-012 | T-004 |
 | ARC-009 through ARC-010, ARC-013 | T-005 |
+| ARC-011, ARC-014 through ARC-015 | T-037 |
 | THY-001 through THY-004 | T-006 |
 | THY-005 through THY-006 | T-007 |
 | CHD-001, CHD-003 through CHD-008, CHD-015 | T-008, T-016 |
@@ -761,3 +784,4 @@ into signoff.
 | T-034 | Complete — No Merge label workflow and required default-branch check |
 | T-035 | Complete — consolidated Git, text, action-ref, workflow, and ruleset hygiene |
 | T-036 | Complete — read-only saved progression comparison and protected edit transition |
+| T-037 | Complete — release-published and manual-only validated Pages deployment |
