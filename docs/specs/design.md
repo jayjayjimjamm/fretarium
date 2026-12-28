@@ -194,9 +194,12 @@ The static build performs:
    `/static`, `/_next`, `/icons`, or `/sw.js` references.
 6. Upload of the entire `out` directory.
 
-The PR CI workflow runs checkout, setup-node, dependency install, lint,
-type-check, unit test with coverage, static build, static artifact validation,
-dependency review, and Playwright. The `main` deploy workflow additionally uses
+The approval-gated PR quality workflow queues on pull-request updates, then
+waits in the protected `quality` environment before checkout, setup-node,
+dependency install, lint, type-check, unit test with coverage, static build,
+static artifact validation, dependency review, Playwright, and Lighthouse. The
+pull-request event supplies the base and head refs, while a manual fallback can
+accept an explicit base. The `main` deploy workflow additionally uses
 `actions/configure-pages`, `actions/upload-pages-artifact`, and
 `actions/deploy-pages` with least-privilege permissions. A separate
 dependency-free hygiene workflow runs on pull requests, pushes to `main`, and
@@ -212,9 +215,12 @@ resolved review conversations, a branch current with the base, and the
 dismisses the approval, and force pushes and branch deletion are blocked.
 
 The required `Code quality / quality` workflow job remains atomic for every
-existing format, lint, type, test, export, and browser step. Dependency review
-runs only for pull-request events inside that same job and rejects newly
-introduced high-severity vulnerabilities and GPL/AGPL licenses.
+existing format, lint, type, test, export, and browser step. It queues on
+pull-request events but waits for maintainer approval in the protected
+`quality` environment before using a runner, so maintainers choose when to
+spend the full Actions budget and approve again after the pull-request head
+changes. Dependency review uses the event refs inside that same job and rejects
+newly introduced high-severity vulnerabilities and GPL/AGPL licenses.
 
 The separate `No Merge / no-merge` workflow reads labels from
 `pull_request` event data and performs no checkout or API request. It runs for
@@ -1398,6 +1404,34 @@ binary format; SVG and source/configuration/documentation formats remain text.
 **Review.** Reassess if the repository gains a second binary class, a reusable
 workflow policy, or enough tracked content that one-pass Git blob retrieval
 needs a streaming implementation.
+
+### Decision 11 - Pull-request quality approval gate - 2026-12-28
+
+**Decision.** Keep `quality` required for merge, queue it for pull-request
+updates, and start its runner only after a maintainer approves the protected
+`quality` environment from the pull request.
+
+**Context.** A full formatting, type, unit, build, multi-browser, offline, and
+Lighthouse run is expensive and may be repeated for every ordinary pull-request
+commit or update before the change is ready to merge.
+
+**Options.** Continue automatic pull-request runs for immediate but repeated
+feedback, split the matrix into cheaper automatic checks, use manual dispatch
+from the Actions tab, or retain one atomic required check behind a pull-request
+deployment approval.
+
+**Rationale.** Environment approval preserves the complete required quality
+evidence while avoiding runner use until a maintainer explicitly starts it from
+the pull request. The lightweight automatic hygiene and merge-block checks
+continue to provide fast policy feedback.
+
+**Impact.** A maintainer must approve the queued deployment after the final
+commit and approve the new run after any later head change. Branch protection
+continues to block a pull request without a successful current `quality` check.
+
+**Review.** Reassess if deployment approvals are frequently forgotten, the
+required check is stale at review time, or Actions pricing and run duration
+materially change.
 
 ## Requirement coverage
 

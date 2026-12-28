@@ -654,6 +654,27 @@ without changing the working builder or the stored progression.
 - **Verification:** Component and Playwright coverage for state preservation,
   context mismatches, responsive layout, keyboard access, Axe, and offline use.
 
+## Phase 19 - Pull-request quality approval gate
+
+**Phase acceptance.** Pull-request updates do not automatically run the full
+quality matrix before approval, while the required `quality` check remains
+satisfied by an explicit successful run on the current head started from the
+pull request.
+
+### T-037 - Gating pull-request quality checks in the pull request
+
+- **Description:** Queue the atomic quality workflow on pull-request updates,
+  protect its job with the `quality` environment, retain manual-dispatch
+  fallback, and document the pull-request-side approval flow.
+- **Expected outcome:** Routine pull-request updates avoid complete quality
+  reruns, while the required `quality` check still passes only for an explicit
+  successful run on the current head.
+- **Dependencies:** T-005, T-034.
+- **Requirement IDs:** OSS-021, OSS-022.
+- **Verification:** Workflow-trigger and environment-protection inspection, a
+  pull-request approval-gated run, dependency-review evidence, and a protected
+  merge blocked until the current-head result exists.
+
 ## Cross-phase risk gates
 
 | Gate | Owner evidence | Blocks |
@@ -672,6 +693,7 @@ without changing the working builder or the stored progression.
 |---|---|
 | BRD-001, OSS-001 through OSS-017 | T-000, T-001, T-002, T-005, T-028, T-029, T-034 |
 | OSS-018 through OSS-021 | T-035 |
+| OSS-022 | T-037 |
 | ARC-001 through ARC-003, ARC-006, I18N-001 | T-003 |
 | ARC-004 through ARC-008, ARC-011 through ARC-012 | T-004 |
 | ARC-009 through ARC-010, ARC-013 | T-005 |
@@ -761,3 +783,4 @@ into signoff.
 | T-034 | Complete — No Merge label workflow and required default-branch check |
 | T-035 | Complete — consolidated Git, text, action-ref, workflow, and ruleset hygiene |
 | T-036 | Complete — read-only saved progression comparison and protected edit transition |
+| T-037 | In progress — PR approval gate configured; live protected-merge run pending |

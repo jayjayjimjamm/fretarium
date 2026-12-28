@@ -3,6 +3,12 @@ name: Code quality
 on:
   pull_request:
   workflow_dispatch:
+    inputs:
+      base_ref:
+        description: Base branch for dependency review
+        required: true
+        default: production
+        type: string
 
 permissions:
   contents: read
@@ -18,6 +24,7 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: quality
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,9 +42,11 @@ jobs:
         run: npm ci
 
       - name: Review dependency changes
-        if: github.event_name == 'pull_request'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5
         with:
+          base-ref: ${{ github.event_name == 'pull_request' && github.base_ref || inputs.base_ref }}
+          head-ref: ${{ github.event_name == 'pull_request' && github.head_ref || github.ref_name }}
+          comment-summary-in-pr: false
           fail-on-severity: high
           deny-licenses: AGPL-3.0, AGPL-3.0-only, AGPL-3.0-or-later,
             GPL-2.0, GPL-2.0-only, GPL-2.0-or-later, GPL-3.0,

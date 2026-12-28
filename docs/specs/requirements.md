@@ -84,6 +84,7 @@ make otherwise unbounded requests testable.
 | OSS-019 | IF a tracked entry uses an unreviewed path or mode, invalid UTF-8, a BOM, CRLF, or a missing final newline, THEN THE SYSTEM SHALL reject the repository hygiene check with a visible diagnostic. | US-008 | Negative checker fixture matrix |
 | OSS-020 | WHEN a non-local GitHub Actions `uses:` reference is evaluated, THE SYSTEM SHALL accept it only when its ref is a full lowercase 40-character commit SHA. | US-008 | Workflow policy fixtures and workflow audit |
 | OSS-021 | WHEN a change targets the default branch, THE SYSTEM SHALL require the atomic `quality`, label-aware `no-merge`, and `hygiene` checks before merge. | US-008 | Ruleset inspection and protected-merge test |
+| OSS-022 | WHEN a pull request is ready for validation, THE SYSTEM SHALL present a pull-request-side approval gate that starts the atomic `quality` check only after maintainer approval and SHALL require that current-head result before merge. | US-008 | Environment protection, workflow-trigger inspection, and protected-merge test |
 
 ### Application and static-delivery architecture
 
