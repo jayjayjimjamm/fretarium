@@ -2,8 +2,8 @@
 
 ![Fretarium banner showing a stylized six-string fretboard](docs/assets/fretarium-banner.svg)
 
-[![Code quality](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml/badge.svg)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml)
-[![Deploy Pages](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml/badge.svg)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml)
+[![Code quality](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml/badge.svg?branch=production)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/ci.yml?query=branch%3Aproduction)
+[![Deploy Pages](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml/badge.svg?event=release)](https://github.com/jayjayjimjamm/fretarium/actions/workflows/pages.yml?query=event%3Arelease)
 [![Live site](https://img.shields.io/badge/live_site-open-1f6feb)](https://fretarium.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea043)](LICENSE)
 

@@ -194,10 +194,11 @@ The static build performs:
    `/static`, `/_next`, `/icons`, or `/sw.js` references.
 6. Upload of the entire `out` directory.
 
-The PR CI workflow runs checkout, setup-node, dependency install, lint,
-type-check, unit test with coverage, static build, static artifact validation,
-dependency review, and Playwright. The Pages deployment workflow starts only
-when a release is published or a maintainer explicitly uses
+The CI workflow runs on pull requests, pushes to `production`, and manual
+dispatches. It runs checkout, setup-node, dependency install, lint, type-check,
+unit test with coverage, static build, static artifact validation, dependency
+review for pull requests, and Playwright. The Pages deployment workflow starts
+only when a release is published or a maintainer explicitly uses
 `workflow_dispatch`; routine branch pushes do not start it. Release runs check
 out the published release tag, while manual runs use the branch or tag selected
 in the Actions UI. Both paths use `actions/configure-pages`,
@@ -245,8 +246,8 @@ class, so the repository must grant another trusted user permission to submit
 an eligible review.
 
 README uses a repository-local original SVG banner and badges linking to the
-quality workflow, Pages workflow, deployed site, and MIT licence. The banner
-contains no external font or asset references.
+`production` quality runs, release-triggered Pages runs, deployed site, and MIT
+licence. The banner contains no external font or asset references.
 
 ## Search metadata and discovery
 

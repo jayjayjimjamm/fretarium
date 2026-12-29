@@ -115,13 +115,16 @@ reproducible npm tooling, and passing contribution checks.
   artifacts, keep permissions minimal, and provide an importable default-branch
   ruleset requiring one approval and the atomic `quality` check.
 - **Expected outcome:** An invalid type, lint, test, export, or browser path
-  cannot merge without visible evidence, and an unreviewed or stale pull
-  request cannot merge to the protected default branch.
+  cannot merge without visible evidence, and the quality badge reports the
+  atomic workflow result for the current `production` branch rather than an
+  unrelated pull-request branch. An unreviewed or stale pull request cannot
+  merge to the protected default branch.
 - **Dependencies:** T-003, T-004.
-- **Requirement IDs:** OSS-012, OSS-013, ARC-009, ARC-010, ARC-013.
+- **Requirement IDs:** OSS-012, OSS-013, ARC-009, ARC-010, ARC-013, ARC-016.
 - **Verification:** Intentional branch checks for one passing and one failing
-  run; Playwright executes against `out`; the ruleset JSON is inspected and a
-  protected test pull request proves one-review and current-branch behavior.
+  run; Playwright executes against `out`; a `production` push produces a
+  default-branch quality run; the ruleset JSON is inspected and a protected
+  test pull request proves one-review and current-branch behavior.
 
 ## Phase 3 - Pure theory engine and risk gates
 
