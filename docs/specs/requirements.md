@@ -104,6 +104,7 @@ make otherwise unbounded requests testable.
 | ARC-013 | WHEN a pull request changes dependencies, THE SYSTEM SHALL reject newly introduced high-severity vulnerabilities and GPL/AGPL licenses. | US-008 | Dependency-review action and fixture test |
 | ARC-014 | WHEN an authorized maintainer manually dispatches the Pages workflow with a selected branch or tag, THE SYSTEM SHALL use the selected revision and the same production-root build, validation, upload, and deployment path as a published release. | US-006, US-008 | Manual workflow run and revision check |
 | ARC-015 | WHEN a branch receives a push, THE SYSTEM SHALL NOT start the Pages deployment workflow. | US-006, US-008 | Workflow trigger inspection |
+| ARC-016 | WHEN a commit is pushed to the `production` default branch, THE SYSTEM SHALL run the atomic quality workflow so the default-branch badge reflects the current branch state. | US-008 | Default-branch workflow run and badge inspection |
 
 ### Search discoverability
 
