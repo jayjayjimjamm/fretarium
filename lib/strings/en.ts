@@ -34,6 +34,8 @@ export const STRINGS = {
     skip: "Skip to main content",
     local: "Browser only",
     primaryNavigation: "Primary",
+    repository: "Contribute",
+    repositoryAccessibleName: "Contribute to the Fretarium repository on GitHub",
   },
   home: {
     eyebrow: "Static · private · instrument-first",

@@ -55,6 +55,7 @@ make otherwise unbounded requests testable.
 | US-007 | As a privacy-conscious user, I want control of my browser data and no runtime tracking so my practice data stays mine. |
 | US-008 | As a contributor, I want documented standards and automated checks so I can improve the project safely. |
 | US-009 | As a guitarist looking for fretboard theory tools, I want clear search previews and crawlable public pages so I can discover Fretarium. |
+| US-010 | As a user or contributor, I want to reach the source repository and participation paths from inside Fretarium without first knowing its URL. |
 
 ## EARS requirements
 
@@ -84,6 +85,7 @@ make otherwise unbounded requests testable.
 | OSS-019 | IF a tracked entry uses an unreviewed path or mode, invalid UTF-8, a BOM, CRLF, or a missing final newline, THEN THE SYSTEM SHALL reject the repository hygiene check with a visible diagnostic. | US-008 | Negative checker fixture matrix |
 | OSS-020 | WHEN a non-local GitHub Actions `uses:` reference is evaluated, THE SYSTEM SHALL accept it only when its ref is a full lowercase 40-character commit SHA. | US-008 | Workflow policy fixtures and workflow audit |
 | OSS-021 | WHEN a change targets the default branch, THE SYSTEM SHALL require the atomic `quality`, label-aware `no-merge`, and `hygiene` checks before merge. | US-008 | Ruleset inspection and protected-merge test |
+| OSS-022 | WHEN a supported app route is displayed, THE SYSTEM SHALL provide a clearly labelled normal link in shared app chrome to `https://github.com/jayjayjimjamm/fretarium`; WHEN activated, THE SYSTEM SHALL navigate to that destination. | US-010 | Component destination test and all-route browser smoke |
 
 ### Application and static-delivery architecture
 
@@ -261,9 +263,11 @@ make otherwise unbounded requests testable.
 | A11Y-003 | THE SYSTEM SHALL provide accessible names, descriptions, and an equivalent structured note list for every fretboard diagram. | US-006 | Axe and screen-reader test |
 | A11Y-004 | THE SYSTEM SHALL use text, labels, patterns, or shapes in addition to colour for note, state, and correctness signals. | US-006 | Visual/accessibility review |
 | A11Y-005 | THE SYSTEM SHALL respect reduced-motion preference by disabling nonessential animation and transitions. | US-006 | Emulated-media e2e |
+| A11Y-006 | THE SYSTEM SHALL give the shared repository link an accessible name identifying GitHub and the Fretarium repository, and SHALL preserve a visible focus indicator when it is keyboard focused. | US-006, US-010 | Component name and keyboard-focus e2e |
 | UX-001 | THE SYSTEM SHALL remain usable at a 320 CSS-pixel viewport without horizontal page overflow. | US-006 | Mobile viewport e2e |
 | UX-002 | THE SYSTEM SHALL provide at least 44-by-44 CSS-pixel pointer targets for primary mobile controls. | US-006 | Visual and DOM measurement |
 | UX-003 | WHEN a fretboard exceeds available width, THE SYSTEM SHALL provide contained horizontal scrolling or zoom without causing page overflow. | US-006 | Mobile e2e |
+| UX-004 | THE SYSTEM SHALL keep the shared repository link readable and operable with at least a 44-by-44 CSS-pixel target at 320 CSS pixels and 200% zoom. | US-006, US-010 | Responsive target, layout, and zoom e2e |
 | PERF-001 | THE SYSTEM SHALL lazy-load non-home feature code and keep initial route JavaScript at or below 250 kB compressed. | US-006 | Bundle budget check |
 | PERF-002 | THE SYSTEM SHALL score at least 90 for Lighthouse Performance, Accessibility, Best Practices, and SEO on the deployed release candidate at mobile settings. | US-006, US-008 | Lighthouse CI report |
 | PERF-003 | THE SYSTEM SHALL meet LCP at or below 2.5 seconds, INP at or below 200 ms, and CLS at or below 0.1 on the documented test profile. | US-006 | Lighthouse and browser metrics |
@@ -277,8 +281,10 @@ make otherwise unbounded requests testable.
 | PRV-001 | THE SYSTEM SHALL send no analytics, cookies, telemetry, advertising, fingerprinting, or application-data requests. | US-007 | Runtime network audit |
 | PRV-002 | THE SYSTEM SHALL make no external runtime requests for fonts, images, APIs, or data. | US-007 | Playwright request audit |
 | PRV-003 | THE SYSTEM SHALL use locally bundled or system assets only and SHALL document the applicable licence for every non-original asset. | US-007, US-008 | Source and license audit |
+| PRV-004 | THE SYSTEM SHALL not make a GitHub or other external request for the shared repository link before user activation, and SHALL continue to render that link when the cached app is offline. | US-007, US-010 | Network audit and offline all-route e2e |
 | ERR-001 | IF a recoverable runtime error occurs, THEN THE SYSTEM SHALL show an actionable in-product message and SHALL preserve valid in-memory state where possible. | US-002, US-007 | Fault-injection tests |
 | I18N-001 | THE SYSTEM SHALL centralize user-facing strings in a dedicated source module even though localization is out of scope for v1. | US-008 | Source inspection |
+| I18N-002 | THE SYSTEM SHALL source the shared repository link's visible label and accessible name from the centralized string catalog. | US-008, US-010 | Component and source inspection |
 | DOC-001 | THE SYSTEM SHALL document purpose, live demo, screenshots, features, quick start, scripts, stack, roadmap, privacy, and MIT licence in README. | US-008 | Documentation review |
 | REL-001 | THE SYSTEM SHALL publish v1.0.0 with semantic versioning, a dated changelog, tagged source, release notes, and a verified Pages URL. | US-008 | Release checklist |
 

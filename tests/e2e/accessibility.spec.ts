@@ -155,7 +155,7 @@ test("keyboard focus and primary touch targets survive a 320px viewport", async 
     viewportWidth: window.innerWidth,
     undersized: Array.from(
       document.querySelectorAll<HTMLElement>(
-        "button, select, .nav-link, .segmented-control span",
+        "button, select, .nav-link, .contribute-link, .segmented-control span",
       ),
     )
       .filter((element) => {
@@ -180,6 +180,31 @@ test("keyboard focus and primary touch targets survive a 320px viewport", async 
   expect(layout.undersized).toEqual([]);
 });
 
+test("the Contribute link is keyboard-operable at 320px", async ({ baseURL, page }) => {
+  const repositoryUrl = "https://github.com/jayjayjimjamm/fretarium";
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto(new URL("./settings/", baseURL).href);
+  const repositoryLink = page.getByRole("link", {
+    name: "Contribute to the Fretarium repository on GitHub",
+  });
+
+  await repositoryLink.focus();
+  await expect(repositoryLink).toBeFocused();
+  const outlineWidth = await repositoryLink.evaluate(
+    (element) => getComputedStyle(element).outlineWidth,
+  );
+  expect(Number.parseFloat(outlineWidth)).toBeGreaterThanOrEqual(2);
+
+  await page.route(repositoryUrl, async (route) => {
+    await route.fulfill({ status: 204 });
+  });
+  const request = page.waitForRequest(
+    (candidate) => candidate.url() === repositoryUrl && candidate.isNavigationRequest(),
+  );
+  await page.keyboard.press("Enter");
+  await expect(request).resolves.toBeTruthy();
+});
+
 for (const theme of ["light", "dark"] as const) {
   test(`controls remain reachable at 200% CSS zoom in ${theme} theme`, async ({
     baseURL,
@@ -197,6 +222,14 @@ for (const theme of ["light", "dark"] as const) {
       await page.evaluate(() => {
         document.documentElement.style.zoom = "2";
       });
+
+      const repositoryLink = page.getByRole("link", {
+        name: "Contribute to the Fretarium repository on GitHub",
+      });
+      await expect(repositoryLink).toBeVisible();
+      const target = await repositoryLink.boundingBox();
+      expect(target?.width).toBeGreaterThanOrEqual(44);
+      expect(target?.height).toBeGreaterThanOrEqual(44);
 
       if (route === "./trainer/") {
         await expect(page.locator("#main-content")).toHaveAttribute(

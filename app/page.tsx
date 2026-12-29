@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AppFooter } from "@/components/app/AppFooter";
 import { createPageMetadata, SITE_URL } from "@/lib/seo";
 import { STRINGS } from "@/lib/strings/en";
 
@@ -53,10 +54,7 @@ export default function Home() {
         ))}
       </section>
 
-      <footer className="bench-footer">
-        <p>{STRINGS.home.footerLicense}</p>
-        <p>{STRINGS.home.footerPrivacy}</p>
-      </footer>
+      <AppFooter />
 
       <script
         type="application/ld+json"

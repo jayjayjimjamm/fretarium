@@ -176,8 +176,10 @@ The design bans:
 - Next image optimization endpoints
 - Runtime calls to a Next.js deployment
 
-Route navigation uses Next.js `Link`. URLs for public files are produced by a
-single `assetPath()` helper, not string concatenation spread across components.
+Internal route navigation uses Next.js `Link`. External destinations use a
+normal anchor so Next.js does not prefetch them or reinterpret them as app
+routes. URLs for public files are produced by a single `assetPath()` helper, not
+string concatenation spread across components.
 
 ### Pages export and deployment
 
@@ -1051,6 +1053,31 @@ Fretarium uses a mobile-first layout:
 - Focus stays visible in dark and light palettes.
 - Motion is limited to short, nonessential transitions and disabled by
   `prefers-reduced-motion`.
+
+### Shared repository link
+
+`AppFooter` owns one repository link with a local GitHub mark in the left-side
+footer metadata group, immediately after the license and version text. The home
+page places that footer inside its workbench layout, while `AppShell` renders
+the same footer for other routes. It uses a normal anchor to
+`https://github.com/jayjayjimjamm/fretarium`; the destination is external and
+is deliberately independent of the configured base path. This keeps the link
+available from every route without adding a route, client navigation behavior,
+request-time lookup, or automatic GitHub request.
+
+The visible label and full accessible name come from the centralized English
+string catalog. The link uses the existing focus, foreground, and surface
+tokens, keeps at least a 44-by-44 CSS-pixel target, and reflows with the footer
+metadata at narrow widths. On mobile it remains above the six-item bottom task
+rail with the same DOM and keyboard order as its visual order. The link remains
+part of the cached static HTML while offline; only activating it can initiate
+an external request.
+
+Component coverage verifies the exact destination and accessible name.
+Playwright verifies all-route and offline presence, keyboard activation,
+visible focus, 44px targets, 320px and 200% zoom reflow, no page overflow, and
+both-theme Axe behavior. The offline request audit also fails if merely
+rendering the link causes a third-party request.
 
 The theme token layer defines foreground, background, surface, border, focus,
 root, selected, correct, incorrect, and muted tokens. Contrast is checked in
