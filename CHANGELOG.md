@@ -3,6 +3,42 @@
 All notable changes to Fretarium are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-29
+
+### Changed
+
+- Deploy the production Pages site only when a GitHub release is published, or
+  when an authorized maintainer explicitly dispatches the deployment workflow
+- Check out the published release tag before building and validating the
+  production-root export
+- Update Next.js, ESLint, Prettier, React types, Vite, and GitHub Actions
+  dependencies
+- Stabilize the WebKit keyboard-focus regression check for the trainer
+
+[1.1.1]: https://github.com/jayjayjimjamm/fretarium/releases/tag/v1.1.1
+
+## [1.1.0] - 2026-12-22
+
+### Added
+
+- Side-by-side review of saved progression chord voicings
+- Sharp and flat controls for progression chord spelling without changing the
+  stored progression
+- Contextual note-spelling controls in the circle of fifths
+- Native sharing for validated scale links, with copy-link fallback and visible
+  failure states
+
+### Changed
+
+- Correct pentatonic position windows and clarify major-scale and modal
+  position systems
+- Improve selected-key and fretboard action readability for visual and keyboard
+  users
+- Add the required No Merge check and consolidate repository hygiene validation
+- Add nested base-path and custom-tuning regression fixtures
+
+[1.1.0]: https://github.com/jayjayjimjamm/fretarium/releases/tag/v1.1.0
+
 ## [1.0.1] - 2026-12-13
 
 ### Added
