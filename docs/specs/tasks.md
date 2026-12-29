@@ -679,6 +679,29 @@ and only after static validation succeeds.
   formatting and repository hygiene checks, production-root build and static
   validation, and release/manual procedure review.
 
+## Phase 20 - In-app repository discoverability
+
+**Phase acceptance.** Every supported route exposes an accessible GitHub
+repository link in shared chrome without changing static routing or initiating
+an external request before activation.
+
+### T-038 - Adding the shared GitHub repository link
+
+- **Description:** Add an external Contribute link with a local GitHub mark to
+  the shared footer metadata, immediately after the license/version text;
+  centralize its visible and accessible text and style the footer for narrow
+  and zoomed layouts without changing the six-item mobile task rail.
+- **Expected outcome:** Users can discover and follow the Fretarium repository
+  from every route, including offline-cached routes, with keyboard-visible
+  focus, 44px targets, both-theme contrast, and no automatic third-party
+  request.
+- **Dependencies:** T-024, T-025, T-027.
+- **Requirement IDs:** OSS-022, A11Y-006, UX-004, PRV-004, I18N-002.
+- **Verification:** Focused component coverage for URL and accessible name;
+  Playwright all-route/offline, keyboard, request-on-activation, 320px, target,
+  200% zoom, overflow, focus, and Axe checks; static root and sub-path
+  validation.
+
 ## Cross-phase risk gates
 
 | Gate | Owner evidence | Blocks |
@@ -697,6 +720,7 @@ and only after static validation succeeds.
 |---|---|
 | BRD-001, OSS-001 through OSS-017 | T-000, T-001, T-002, T-005, T-028, T-029, T-034 |
 | OSS-018 through OSS-021 | T-035 |
+| OSS-022, A11Y-006, UX-004, PRV-004, I18N-002 | T-038 |
 | ARC-001 through ARC-003, ARC-006, I18N-001 | T-003 |
 | ARC-004 through ARC-008, ARC-012 | T-004 |
 | ARC-009 through ARC-010, ARC-013 | T-005 |
@@ -788,3 +812,4 @@ into signoff.
 | T-035 | Complete — consolidated Git, text, action-ref, workflow, and ruleset hygiene |
 | T-036 | Complete — read-only saved progression comparison and protected edit transition |
 | T-037 | Complete — release-published and manual-only validated Pages deployment |
+| T-038 | Complete — shared accessible GitHub repository link and responsive/offline evidence |

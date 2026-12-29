@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { AppFooter } from "@/components/app/AppFooter";
 import { useAppState } from "@/components/app/AppStateProvider";
 import { STRINGS } from "@/lib/strings/en";
 
@@ -85,6 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         {children}
       </div>
+      {!isActive(pathname, "/") && <AppFooter global />}
     </div>
   );
 }

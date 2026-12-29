@@ -51,6 +51,14 @@ test("all v1 routes reload offline after service-worker control", async ({
     );
     expect(response?.status()).toBe(200);
     await expect(page.locator("main")).toBeVisible();
+    const repositoryLink = page.getByRole("link", {
+      name: "Contribute to the Fretarium repository on GitHub",
+    });
+    await expect(repositoryLink).toBeVisible();
+    await expect(repositoryLink).toHaveAttribute(
+      "href",
+      "https://github.com/jayjayjimjamm/fretarium",
+    );
   }
   expect(externalRequests).toEqual([]);
 });
